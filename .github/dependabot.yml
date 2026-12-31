@@ -1,5 +1,7 @@
 version: 2
 
+# A release must be a week old before it is proposed: a compromised one is
+# most often found and pulled within days. Security updates are not held.
 updates:
   - package-ecosystem: cargo
     directory: "/"
@@ -8,6 +10,8 @@ updates:
       day: saturday
       time: "08:00"
       timezone: Europe/Paris
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       minor-and-patch:
@@ -20,6 +24,8 @@ updates:
       day: saturday
       time: "08:00"
       timezone: Europe/Paris
+    cooldown:
+      default-days: 7
     ignore:
       # The branches of this action are toolchain names, not releases. The
       # version that matters lives in rust-version in Cargo.toml.
