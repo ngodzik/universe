@@ -389,9 +389,9 @@ pub(crate) fn spawn(
         InPlan,
     ));
     let lit = space.material(Tone::Rest, Shade::Lit, &mut assets);
-    for t in 0..shells.len() {
+    for (t, moons) in space.moons.iter().enumerate().take(shells.len()) {
         let size = shells.size(t);
-        let moons = space.moons[t].clone();
+        let moons = moons.clone();
         commands
             .spawn((
                 Transform::from_translation(shells.centre(t)),
