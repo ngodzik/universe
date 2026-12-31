@@ -16,6 +16,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # This manifest is both a package and the workspace root, so Dependabot
+    # reads it a second time as ../Cargo.toml. In a grouped update that copy
+    # replaces the real one, and the update fails with "No Cargo.toml!"
+    # (dependabot/dependabot-core#17352). The [.] stands for a dot: a path
+    # with two dots in a row is refused here. Drop this once that is fixed.
+    exclude-paths:
+      - ".[.]/Cargo.toml"
 
   - package-ecosystem: github-actions
     directory: "/"
